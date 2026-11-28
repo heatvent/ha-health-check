@@ -67,3 +67,11 @@ After HACS downloads an update, restart Home Assistant to load it.
 - Repository: https://github.com/heatvent/ha-health-check
 - Issues: https://github.com/heatvent/ha-health-check/issues
 - Releases: https://github.com/heatvent/ha-health-check/releases
+
+## Credits
+
+Written by heatvent, developed with [Cursor](https://cursor.com) and [Claude Code](https://claude.com/claude-code).
+
+## License
+
+[MIT](LICENSE)
