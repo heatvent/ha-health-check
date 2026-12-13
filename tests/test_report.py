@@ -95,3 +95,14 @@ def test_life360_row_is_a_pattern_and_matches_saved_exact_ids():
 def test_no_default_email_recipient():
     assert EMAIL_ENTITY == ""
     assert notify_entity(None) == ""
+
+
+def test_critical_rows_watch_the_konnected_alarm_not_the_caddx():
+    from custom_components.house_health.report import critical_key
+
+    ids = [row[0] for row in CRITICAL]
+    assert "alarm_control_panel.security_alarm" in ids
+    assert "alarm_control_panel.caddx_nx_8e" not in ids
+    # An old saved Caddx choice no longer selects anything.
+    assert critical_key("alarm_control_panel.caddx_nx_8e") is None
+    assert critical_rows({OPT_CRITICAL_ENTITIES: ["alarm_control_panel.caddx_nx_8e"]}) == ()

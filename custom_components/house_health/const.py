@@ -77,10 +77,16 @@ CRITICAL = (
     ("binary_sensor.rachio", "Rachio", frozenset({"on"})),
     ("sensor.server_closet_cyberpower_ups_status", "UPS", frozenset({"online"})),
     (
-        "alarm_control_panel.caddx_nx_8e",
-        "Caddx panel",
+        "alarm_control_panel.security_alarm",
+        "Security alarm",
         frozenset({"disarmed", "armed_home", "armed_away", "armed_night", "armed_vacation", "arming", "pending"}),
     ),
+    ("alarm_control_panel.fire_alarm", "Fire panel", frozenset({"armed_away"})),
+    ("alarm_control_panel.leak_alarm", "Leak panel", frozenset({"armed_away"})),
+    ("binary_sensor.konnected_a615e8_zone_1", "Fire and water board", frozenset({"off"})),
+    # Powered down on purpose when idle, so only unavailable (the relay or matrix stopped answering) is a fix.
+    ("switch.control4_amplifier", "Amp power outlet", frozenset({"on", "off"})),
+    ("switch.gofanco_matrix_power", "HDMI matrix", frozenset({"on", "off"})),
     ("binary_sensor.water_sensor_group", "Water sensor group", frozenset({"off"})),
     ("binary_sensor.sump_pump_alarm_sump_pump_alarm_high_water_alarm", "Sump high-water sensor", frozenset({"off"})),
     ("binary_sensor.ejector_pump_water_water", "Ejector leak sensor", frozenset({"off"})),
