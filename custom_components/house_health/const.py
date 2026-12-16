@@ -91,5 +91,14 @@ CRITICAL = (
     ("binary_sensor.sump_pump_alarm_sump_pump_alarm_high_water_alarm", "Sump high-water sensor", frozenset({"off"})),
     ("binary_sensor.ejector_pump_water_water", "Ejector leak sensor", frozenset({"off"})),
     ("binary_sensor.attic_freeze_sensor", "Attic freeze sensor", frozenset({"off"})),
-    ("switch.night_watchman_enabled", "Night Watchman", frozenset({"on"})),
+    ("switch.home_watchman_enabled", "Home Watchman", frozenset({"on"})),
+    # Ping checks (Home Assistant Ping integration).
+    ("binary_sensor.internet_online", "Internet", frozenset({"on"})),
+    ("binary_sensor.hubitat_hub_online", "Hubitat network ping", frozenset({"on"})),
+    ("binary_sensor.qnap_online", "QNAP", frozenset({"on"})),
+    ("binary_sensor.office_deco_online", "Office Deco", frozenset({"on"})),
+    ("binary_sensor.craft_room_deco_online", "Craft Room Deco", frozenset({"on"})),
+    ("binary_sensor.plex_pc", "Plex PC", frozenset({"on"})),
+    ("binary_sensor.control4_ea5_online", "Control4 EA-5", frozenset({"on"})),
+    ("binary_sensor.hdhomerun_online", "HDHomeRun", frozenset({"on"})),
 )

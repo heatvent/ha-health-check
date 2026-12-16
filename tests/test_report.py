@@ -19,7 +19,7 @@ FIX
 2. Garage door battery is low.
 
 CHECK
-1. Night Watchman last round at Sunday 2:00 AM: Still open
+1. Home Watchman last round at Sunday 2:00 AM: Still open
 
 HEALTHY
 1. Backups are current.

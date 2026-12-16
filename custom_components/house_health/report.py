@@ -435,12 +435,12 @@ async def _repair_items(hass: HomeAssistant) -> tuple[list[Item], int]:
     return items, len(active)
 
 
-def _night_watchman(hass: HomeAssistant, now: datetime) -> tuple[Item | None, str | None]:
+def _home_watchman(hass: HomeAssistant, now: datetime) -> tuple[Item | None, str | None]:
     """Return a check item, or a healthy line."""
     try:
-        last = hass.states.get("sensor.night_watchman_last_round")
+        last = hass.states.get("sensor.home_watchman_last_round")
         if last is None:
-            return Item("check", "Night Watchman has no last-round sensor."), None
+            return Item("check", "Home Watchman has no last-round sensor."), None
         result = str(last.attributes.get("result") or "").strip()
         stamp = dt_util.parse_datetime(last.state)
         when = _stamp(stamp) if stamp else last.state
@@ -451,15 +451,15 @@ def _night_watchman(hass: HomeAssistant, now: datetime) -> tuple[Item | None, st
             except (TypeError, ValueError):
                 stale = False
         if stale:
-            return Item("check", f"Night Watchman last ran {when}: {result or 'no result'}."), None
+            return Item("check", f"Home Watchman last ran {when}: {result or 'no result'}."), None
         if result and not result.startswith("All clear"):
-            return Item("check", f"Night Watchman last round at {when}: {result}"), None
+            return Item("check", f"Home Watchman last round at {when}: {result}"), None
         if result:
-            return None, f"Night Watchman last round at {when}: {result}"
+            return None, f"Home Watchman last round at {when}: {result}"
         return None, None
     except Exception:
-        _LOGGER.warning("House health could not read Night Watchman", exc_info=True)
-        return Item("check", "Night Watchman last-round sensor could not be read."), None
+        _LOGGER.warning("House health could not read Home Watchman", exc_info=True)
+        return Item("check", "Home Watchman last-round sensor could not be read."), None
 
 
 def _device_line(bucket: Bucket, kept: list[str]) -> str:
@@ -681,7 +681,7 @@ async def async_build_report(hass: HomeAssistant, options: dict | None = None) -
             shown += f", and {len(names) - 8} more"
         items.append(Item("check", f"Updates available: {shown}."))
 
-    watchman_item, watchman_healthy = _night_watchman(hass, now)
+    watchman_item, watchman_healthy = _home_watchman(hass, now)
     if watchman_item is not None:
         items.append(watchman_item)
     elif watchman_healthy:
