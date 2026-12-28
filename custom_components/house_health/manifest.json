@@ -1,6 +1,7 @@
 {
   "domain": "house_health",
   "name": "HA Health Check",
+  "categories": ["computers_network.monitoring"],
   "codeowners": ["@heatvent"],
   "config_flow": true,
   "documentation": "https://github.com/heatvent/ha-health-check",
